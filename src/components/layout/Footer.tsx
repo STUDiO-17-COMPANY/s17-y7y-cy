@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import AnalyticsConsent from "./AnalyticsConsent";
 import { site } from "@/lib/site";
 
 export default async function Footer() {
@@ -16,6 +17,7 @@ export default async function Footer() {
           <p className="font-sans text-xs text-gray-400">
             © {year} {site.name}. {t("rights")}
           </p>
+          <AnalyticsConsent />
           <div className="flex gap-6 font-sans text-sm underline decoration-gray-300 underline-offset-4">
             <a
               href={site.social.instagram}
@@ -39,3 +41,4 @@ export default async function Footer() {
     </footer>
   );
 }
+
