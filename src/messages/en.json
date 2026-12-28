@@ -109,7 +109,7 @@
     "hours": {
       "weekdays": "Monday – Friday: 09:30 – 19:00",
       "wednesday": "Wednesday: 09:00 – 14:00",
-      "saturday": "Saturday: 09:30 – 17:30",
+      "saturday": "Saturday: 09:30 – 16:00",
       "sunday": "Sunday: Closed"
     },
     "hoursNote": "The Optician's schedule may vary. If you need to book an eyetest please give us a call ahead.",
@@ -152,7 +152,7 @@
     "schedule": {
       "main": { "days": "Mon · Tue · Thu · Fri", "time": "09:30 — 19:00" },
       "wednesday": { "days": "Wednesday", "time": "09:00 — 14:00" },
-      "saturday": { "days": "Saturday", "time": "09:30 — 17:30" },
+      "saturday": { "days": "Saturday", "time": "09:30 — 16:00" },
       "sunday": { "days": "Sunday", "time": "Closed" }
     }
   },
