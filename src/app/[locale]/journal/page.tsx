@@ -54,8 +54,8 @@ export default async function JournalPage({
       <section className="px-6 pb-24 md:px-12 md:pb-32">
         <div className="container mx-auto">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
-            {articlesByDate.map((article) => (
-              <ArticleCard key={article.slug} article={article} />
+            {articlesByDate.map((article, index) => (
+              <ArticleCard key={article.slug} article={article} leadImage={index === 0} />
             ))}
           </div>
         </div>
