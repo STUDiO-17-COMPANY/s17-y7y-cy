@@ -12,14 +12,18 @@ export default function LocationMap({ openMapsLabel }: { openMapsLabel: string }
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!ref.current) return;
+    const container = ref.current;
+    if (!container) return;
+    let disposed = false;
     let map: import("maplibre-gl").Map | undefined;
 
-    (async () => {
+    const loadMap = async () => {
       const maplibregl = (await import("maplibre-gl")).default;
 
+      if (disposed) return;
+
       map = new maplibregl.Map({
-        container: ref.current!,
+        container,
         style: "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
         center: [site.geo.lng, site.geo.lat],
         zoom: 14,
@@ -34,7 +38,7 @@ export default function LocationMap({ openMapsLabel }: { openMapsLabel: string }
       );
 
       map.on("load", () => {
-        if (!map) return;
+        if (disposed || !map) return;
         // Push the stock dark-matter base toward the Phós palette.
         const safe = (fn: () => void) => {
           try {
@@ -53,9 +57,33 @@ export default function LocationMap({ openMapsLabel }: { openMapsLabel: string }
           .setLngLat([site.geo.lng, site.geo.lat])
           .addTo(map);
       });
-    })();
+    };
 
-    return () => map?.remove();
+    // Keep the address and directions usable before the vector map is needed.
+    const start = () => {
+      void loadMap().catch(() => {
+        if (!disposed) {
+          container.classList.add("grid", "place-items-center", "text-white");
+          container.textContent = site.address.street;
+        }
+      });
+    };
+    const observer = typeof IntersectionObserver === "undefined"
+      ? null
+      : new IntersectionObserver((entries, current) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          current.disconnect();
+          start();
+        });
+
+    if (observer) observer.observe(container);
+    else start();
+
+    return () => {
+      disposed = true;
+      observer?.disconnect();
+      map?.remove();
+    };
   }, []);
 
   return (

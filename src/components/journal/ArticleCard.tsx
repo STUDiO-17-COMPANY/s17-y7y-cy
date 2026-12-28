@@ -4,7 +4,13 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@/i18n/navigation";
 import { localizeArticle, type Article } from "@/lib/articles";
 
-export default async function ArticleCard({ article: source }: { article: Article }) {
+export default async function ArticleCard({
+  article: source,
+  heading: Heading = "h2",
+}: {
+  article: Article;
+  heading?: "h2" | "h3";
+}) {
   const article = localizeArticle(source, await getLocale());
   const t = await getTranslations("journal");
 
@@ -27,9 +33,9 @@ export default async function ArticleCard({ article: source }: { article: Articl
           <span className="mb-2 font-sans text-xs uppercase tracking-widest text-phos-sage">
             {article.category}
           </span>
-          <h3 className="mb-3 font-display text-2xl leading-tight transition-colors group-hover:text-phos-sage">
+          <Heading className="mb-3 font-display text-2xl leading-tight transition-colors group-hover:text-phos-sage">
             {article.title}
-          </h3>
+          </Heading>
           <p className="mb-6 line-clamp-3 flex-grow font-sans text-sm leading-relaxed text-gray-500">
             {article.excerpt}
           </p>
