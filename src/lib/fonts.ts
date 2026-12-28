@@ -1,6 +1,6 @@
+import localFont from "next/font/local";
 import {
   Manrope,
-  Outfit,
   Plus_Jakarta_Sans,
   Playfair_Display,
 } from "next/font/google";
@@ -14,9 +14,10 @@ export const manrope = Manrope({
 });
 
 // Headings — geometric/modern display face (Outfit 200–600).
-export const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600"],
+export const outfit = localFont({
+  src: "./Outfit-Variable.woff",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-outfit",
   display: "swap",
 });
@@ -36,3 +37,4 @@ export const playfair = Playfair_Display({
   variable: "--font-playfair",
   display: "swap",
 });
+
