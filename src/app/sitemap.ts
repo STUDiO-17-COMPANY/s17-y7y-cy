@@ -9,6 +9,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/brands",
     "/journal",
     "/contact",
+    "/services/eye-exams",
+    "/services/glasses-and-lenses",
+    "/services/contact-lenses",
     ...articles.map((a) => `/journal/${a.slug}`),
   ];
 
@@ -16,9 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     routing.locales.map((locale) => ({
       url: `${site.url}/${locale}${path}`,
       alternates: {
-        languages: Object.fromEntries(
-          routing.locales.map((l) => [l, `${site.url}/${l}${path}`]),
-        ),
+        languages: {
+          ...Object.fromEntries(routing.locales.map((l) => [l, `${site.url}/${l}${path}`])),
+          "x-default": `${site.url}/${routing.defaultLocale}${path}`,
+        },
       },
     })),
   );
