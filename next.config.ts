@@ -12,12 +12,14 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    // Preserve old static URLs so existing inbound links never 404.
+    // Keep published URLs working without redirecting retired stories to missing pages.
     return [
       { source: "/LandingPage", destination: "/en/brands", permanent: true },
       { source: "/LandingPage/Brands", destination: "/en/brands", permanent: true },
-      { source: "/Articles/:slug", destination: "/en/journal/:slug", permanent: true },
-      { source: "/why-phos-optics-gr", destination: "/el/journal/why-phos-ptics", permanent: true },
+      { source: "/:locale(en|el|ru)/journal/why-phos-ptics", destination: "/:locale/journal/why-phos-optics", permanent: true },
+      { source: "/journal/why-phos-ptics", destination: "/en/journal/why-phos-optics", permanent: true },
+      { source: "/Articles/why-phos-ptics", destination: "/en/journal/why-phos-optics", permanent: true },
+      { source: "/why-phos-optics-gr", destination: "/el/journal/why-phos-optics", permanent: true },
     ];
   },
 };

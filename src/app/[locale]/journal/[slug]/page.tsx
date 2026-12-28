@@ -26,7 +26,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const article = getArticle(slug);
+  const article = getArticle(slug, locale);
   if (!article) return {};
   return buildMetadata({
     locale: locale as Locale,
@@ -48,10 +48,10 @@ export default async function ArticlePage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const article = getArticle(slug);
+  const article = getArticle(slug, locale);
   if (!article) notFound();
 
-  const body = await getArticleBody(slug, locale);
+  const body = await getArticleBody(article.contentFolder ?? slug, locale);
   if (!body) notFound();
 
   const t = await getTranslations("journal");

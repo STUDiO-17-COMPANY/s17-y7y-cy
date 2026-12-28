@@ -42,7 +42,11 @@ export function localBusinessJsonLd() {
       },
       {
         "@type": "Offer",
-        itemOffered: { "@type": "Product", name: "Luxury Eyewear & Sunglasses" },
+        itemOffered: { "@type": "Service", name: "Prescription eyewear fitting" },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Contact lens fitting" },
       },
     ],
     sameAs: [site.social.instagram, site.social.facebook],

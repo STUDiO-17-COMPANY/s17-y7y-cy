@@ -3,6 +3,7 @@
 // under src/content/journal/<slug>/<locale>.mdx.
 export type Article = {
   slug: string;
+  contentFolder?: string;
   title: string;
   seoTitle: string;
   description: string;
@@ -17,13 +18,14 @@ const AUTHOR = "Nikolas Pateras";
 
 export const articles: Article[] = [
   {
-    slug: "why-phos-ptics",
-    title: "Why Phos Optics?",
-    seoTitle: "Why Phos Optics? | Phós Optics Journal",
+    slug: "why-phos-optics",
+    contentFolder: "why-phos-ptics",
+    title: "Why Phós Optics?",
+    seoTitle: "Why Phós Optics? | A note from Nikolas Pateras",
     description:
-      "Discover the philosophy behind Phos Optics, where light, science, history, and personal dedication meet in the care of your vision.",
+      "Nikolas Pateras explains why he chose the Greek word for light as the name of his optical practice in Limassol.",
     excerpt:
-      "One of the questions I am often asked in the store is: “Why Phos Optics?” The answer may not be as simple as it seems, but it is certainly worth sharing.",
+      "Why did I call the practice Phós? The answer starts with the Greek word for light.",
     category: "Vision & Care",
     date: "2026-05-13",
     author: AUTHOR,
@@ -31,8 +33,30 @@ export const articles: Article[] = [
   },
 ];
 
-export function getArticle(slug: string): Article | undefined {
-  return articles.find((a) => a.slug === slug);
+export function localizeArticle(article: Article, locale: string): Article {
+  if (article.slug !== "why-phos-optics") return article;
+  if (locale === "el") return {
+    ...article,
+    title: "Γιατί Phós Optics;",
+    seoTitle: "Γιατί Phós Optics; | Ο Νικόλας Πατέρας εξηγεί",
+    description: "Ο Νικόλας Πατέρας εξηγεί γιατί επέλεξε τη λέξη «φως» για το κατάστημα οπτικών του στη Λεμεσό.",
+    excerpt: "Γιατί ονόμασα το κατάστημα Phós; Η απάντηση ξεκινά από τη λέξη «φως».",
+    category: "Όραση και φροντίδα",
+  };
+  if (locale === "ru") return {
+    ...article,
+    title: "Почему Phós Optics?",
+    seoTitle: "Почему Phós Optics? | Рассказывает Николас Патерас",
+    description: "Николас Патерас рассказывает, почему назвал свою оптику в Лимасоле греческим словом, которое означает «свет».",
+    excerpt: "Почему я назвал свою оптику Phós? Ответ кроется в греческом слове «свет».",
+    category: "Забота о зрении",
+  };
+  return article;
+}
+
+export function getArticle(slug: string, locale = "en"): Article | undefined {
+  const article = articles.find((a) => a.slug === slug);
+  return article && localizeArticle(article, locale);
 }
 
 // Newest first.

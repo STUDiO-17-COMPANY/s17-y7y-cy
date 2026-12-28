@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@/i18n/navigation";
-import type { Article } from "@/lib/articles";
+import { localizeArticle, type Article } from "@/lib/articles";
 
-export default async function ArticleCard({ article }: { article: Article }) {
+export default async function ArticleCard({ article: source }: { article: Article }) {
+  const article = localizeArticle(source, await getLocale());
   const t = await getTranslations("journal");
 
   return (

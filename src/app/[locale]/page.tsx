@@ -25,7 +25,11 @@ export async function generateMetadata({
   return buildMetadata({
     locale: locale as Locale,
     path: "",
-    title: t("title"),
+    title: ({
+      en: "Optician in Limassol | Eye Exams & Eyewear | Phós Optics",
+      el: "Οπτικά στη Λεμεσό | Εξέταση όρασης και γυαλιά | Phós Optics",
+      ru: "Оптика в Лимасоле | Проверка зрения и очки | Phós Optics",
+    })[locale as Locale] ?? t("title"),
     description: t("description"),
   });
 }

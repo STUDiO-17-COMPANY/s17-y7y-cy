@@ -1,29 +1,21 @@
 import { getTranslations } from "next-intl/server";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { site } from "@/lib/site";
+import { Link } from "@/i18n/navigation";
 
 // Agency signature bar at the very bottom of every page. Distinct from the
 // client footer. (The old site left a "Client Brand Name" placeholder here.)
 export default async function Studio17Signature() {
   const t = await getTranslations("footer");
-  const year = new Date().getFullYear();
+  const services = await getTranslations("services");
 
   return (
     <footer className="relative z-50 w-full border-t border-white/10 bg-[#0A0A0A] py-6 md:py-8">
       <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-6 px-6 md:flex-row md:px-12">
-        <div className="flex flex-wrap items-center justify-center gap-3 text-sm font-medium text-slate-500 md:justify-start">
-          <span>
-            © {year} {site.name}.
-          </span>
-          <span className="hidden text-slate-700 md:inline">|</span>
-          <a href="#" className="transition-colors hover:text-white">
-            {t("privacy")}
-          </a>
-          <span className="hidden text-slate-700 md:inline">|</span>
-          <a href="#" className="transition-colors hover:text-white">
-            {t("terms")}
-          </a>
-        </div>
+        <nav aria-label={services("eyebrow")} className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-slate-300">
+          <Link className="hover:underline" href="/services/eye-exams">{services("exam.title")}</Link>
+          <Link className="hover:underline" href="/services/glasses-and-lenses">{services("frames.title")}</Link>
+          <Link className="hover:underline" href="/services/contact-lenses">{services("contacts.title")}</Link>
+        </nav>
 
         <a
           href="https://www.studio17.world"
