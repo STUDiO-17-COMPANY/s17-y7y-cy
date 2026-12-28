@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useState, useEffect, useRef, HTMLAttributes } from 'react';
 
 // A simple utility for conditional class names
@@ -141,14 +142,19 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
         className={cn("py-8 lg:hidden", className)}
       >
         <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {items.map((item) => (
+          {items.map((item, i) => (
             <div
               key={item.photo.url}
               role="group"
               aria-label={item.common}
               className="aspect-[3/4] w-[78%] max-w-[320px] flex-shrink-0 snap-center overflow-hidden rounded-lg border border-white/10 bg-phos-charcoal/40 shadow-xl"
             >
-              <img
+              <Image
+                width={320}
+                height={427}
+                sizes="(max-width: 458px) 78vw, 320px"
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "auto"}
                 src={item.photo.url}
                 alt={item.photo.text}
                 className="h-full w-full object-cover"
@@ -209,10 +215,12 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                 }}
               >
                 <div className="relative w-full h-full rounded-lg shadow-2xl overflow-hidden group border border-white/10 bg-phos-charcoal/40 backdrop-blur-md">
-                  <img
+                  <Image
+                    fill
+                    sizes="320px"
                     src={item.photo.url}
                     alt={item.photo.text}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="object-cover"
                     style={{ objectPosition: item.photo.pos || 'center' }}
                   />
                 </div>
