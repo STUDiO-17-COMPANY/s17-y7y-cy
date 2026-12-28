@@ -27,7 +27,7 @@ export default async function JournalList() {
         </div>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
           {articlesByDate.map((article) => (
-            <ArticleCard key={article.slug} article={article} />
+            <ArticleCard heading="h3" key={article.slug} article={article} />
           ))}
         </div>
       </div>
