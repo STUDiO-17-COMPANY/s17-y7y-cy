@@ -23,7 +23,7 @@ body {
 
 /* Text selection */
 ::selection {
-  background: #989e85; /* Phós Sage */
+  background: #586044; /* Text-safe sage */
   color: #ffffff;
 }
 
@@ -271,4 +271,27 @@ html.lenis {
   *::after {
     scroll-behavior: auto !important;
   }
+}
+
+
+/* Retain the original sage for decorative rules and dots.
+   Use deeper shades for small labels and surfaces with white type. */
+:root {
+  --sage-ink: #586044;
+  --sage-panel: #626b50;
+}
+
+:is(main, header, nav, footer) :is(.text-phos-sage, .hover\:text-phos-sage:hover),
+main .group:hover .group-hover\:text-phos-sage {
+  color: var(--sage-ink);
+}
+
+:is(main, footer) :is(.text-gray-400, .text-gray-500, .text-phos-charcoal\/60) {
+  color: #565e69;
+}
+
+#philosophy,
+main .bg-phos-sage:has(> h2.text-white),
+.text-white.hover\:bg-phos-sage:hover {
+  background-color: var(--sage-panel);
 }
