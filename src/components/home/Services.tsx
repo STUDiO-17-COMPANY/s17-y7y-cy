@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { Eye, Sunglasses, CirclesThreePlus } from "@phosphor-icons/react/dist/ssr";
 import Reveal from "@/components/ui/Reveal";
@@ -85,7 +86,11 @@ export default async function Services() {
             <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm transition-colors group-hover:border-phos-sage">
               <Sunglasses size={24} className="text-phos-black transition-colors group-hover:text-phos-sage" />
             </div>
-            <h3 className="mb-4 font-display text-2xl text-phos-black">{t("frames.title")}</h3>
+            <h3 className="mb-4 font-display text-2xl text-phos-black">
+              <Link href="/services/glasses-and-lenses" className="underline decoration-phos-sage/50 underline-offset-4 hover:decoration-phos-black">
+                {t("frames.title")} <span aria-hidden="true">↗</span>
+              </Link>
+            </h3>
             <p className="mb-6 font-sans text-sm leading-relaxed text-gray-500">{t("frames.desc")}</p>
             <ul className="min-h-[78px] space-y-2 font-sans text-xs uppercase tracking-wide text-phos-charcoal">
               {(t.raw("frames.features") as string[]).map((item) => (
@@ -103,7 +108,11 @@ export default async function Services() {
             <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm transition-colors group-hover:border-phos-sage">
               <Eye size={24} className="text-phos-black transition-colors group-hover:text-phos-sage" />
             </div>
-            <h3 className="mb-4 font-display text-2xl text-phos-black">{t("exam.title")}</h3>
+            <h3 className="mb-4 font-display text-2xl text-phos-black">
+              <Link href="/services/eye-exams" className="underline decoration-phos-sage/50 underline-offset-4 hover:decoration-phos-black">
+                {t("exam.title")} <span aria-hidden="true">↗</span>
+              </Link>
+            </h3>
             <p className="mb-6 font-sans text-sm leading-relaxed text-gray-500">{t("exam.desc")}</p>
             <FeatureList items={t.raw("exam.features") as string[]} />
           </div>
@@ -113,7 +122,11 @@ export default async function Services() {
             <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm transition-colors group-hover:border-phos-sage">
               <CirclesThreePlus size={24} className="text-phos-black transition-colors group-hover:text-phos-sage" />
             </div>
-            <h3 className="mb-4 font-display text-2xl text-phos-black">{t("contacts.title")}</h3>
+            <h3 className="mb-4 font-display text-2xl text-phos-black">
+              <Link href="/services/contact-lenses" className="underline decoration-phos-sage/50 underline-offset-4 hover:decoration-phos-black">
+                {t("contacts.title")} <span aria-hidden="true">↗</span>
+              </Link>
+            </h3>
             <p className="mb-6 font-sans text-sm leading-relaxed text-gray-500">{t("contacts.desc")}</p>
             <ul className="min-h-[78px] space-y-2 font-sans text-xs uppercase tracking-wide text-phos-charcoal">
               {(t.raw("contacts.features") as string[]).map((item) => (
