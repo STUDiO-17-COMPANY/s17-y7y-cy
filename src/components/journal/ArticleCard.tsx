@@ -7,9 +7,11 @@ import { localizeArticle, type Article } from "@/lib/articles";
 export default async function ArticleCard({
   article: source,
   heading: Heading = "h2",
+  leadImage = false,
 }: {
   article: Article;
   heading?: "h2" | "h3";
+  leadImage?: boolean;
 }) {
   const article = localizeArticle(source, await getLocale());
   const t = await getTranslations("journal");
@@ -25,6 +27,8 @@ export default async function ArticleCard({
             src={article.heroImage}
             alt={article.title}
             fill
+            loading={leadImage ? "eager" : "lazy"}
+            fetchPriority={leadImage ? "high" : "auto"}
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />

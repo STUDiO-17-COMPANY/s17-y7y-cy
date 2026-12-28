@@ -98,7 +98,8 @@ export default async function ArticlePage({
             alt={article.title}
             width={1600}
             height={900}
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 1024px) 1024px, 100vw"
             className="h-full w-full object-cover"
           />
